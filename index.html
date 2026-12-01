@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17131f" />
+  <meta name="description" content="HISTORY OF ME — a private 30-day journal." />
+  <title>HISTORY OF ME — Your private 30-day journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <div class="grain"></div>
+
+  <main>
+    <!-- LOGIN / REGISTER -->
+    <section id="authScreen" class="auth-screen">
+      <div class="auth-intro">
+        <div class="royal-mark"><span>H</span><i>✦</i></div>
+        <p class="eyebrow">A PRIVATE 30-DAY CHRONICLE</p>
+        <h1 class="royal-title">HISTORY<br /><em>OF ME</em></h1>
+        <div class="gold-rule"><span>✧</span></div>
+        <p class="intro-copy">Thirty pages. Thirty little chapters.<br />A place where your story belongs to you.</p>
+        <div class="intro-foot"><span>✦</span> YOUR STORY, YOUR KINGDOM <span>✦</span></div>
+      </div>
+
+      <div class="auth-card-wrap">
+        <div class="auth-card">
+          <div class="card-corner corner-tl"></div><div class="card-corner corner-tr"></div>
+          <div class="card-corner corner-bl"></div><div class="card-corner corner-br"></div>
+          <div class="mini-crown">♛</div>
+          <p class="eyebrow auth-eyebrow">THE JOURNAL AWAITS</p>
+          <h2 id="authHeading">Welcome back</h2>
+          <p id="authSubheading" class="auth-subheading">Enter your details to open your book.</p>
+
+          <form id="authForm" autocomplete="on">
+            <label for="username">YOUR USERNAME</label>
+            <div class="input-shell"><span class="input-icon">♙</span><input id="username" name="username" type="text" placeholder="e.g. lohith_07" minlength="3" maxlength="20" autocomplete="username" required /></div>
+            <label for="password">YOUR PASSWORD</label>
+            <div class="input-shell"><span class="input-icon">⌑</span><input id="password" name="password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required /><button class="show-password" type="button" id="togglePassword" aria-label="Show password">SHOW</button></div>
+            <p id="authMessage" class="auth-message" role="status" aria-live="polite">Usernames: 3–20 letters, numbers, _ or -.</p>
+            <button id="submitAuth" class="primary-button" type="submit"><span id="submitAuthText">OPEN MY BOOK</span><span>↗</span></button>
+          </form>
+          <div class="auth-switch"><span id="switchText">New to this journal?</span> <button type="button" id="switchMode">Create an account</button></div>
+          <div class="auth-bottom"><span>PRIVATE BY DESIGN</span><span>30 PAGES · ONE STORY</span></div>
+        </div>
+        <p class="auth-note">Your username is your key. Keep your password somewhere safe.</p>
+      </div>
+    </section>
+
+    <!-- JOURNAL APP -->
+    <section id="appScreen" class="app-screen" hidden>
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="History of Me home"><span class="brand-symbol">H</span><span>HISTORY <i>OF ME</i></span></a>
+        <div class="topbar-center"><span class="live-dot"></span><span>YOUR PRIVATE JOURNAL</span></div>
+        <div class="account-area"><span class="user-greeting">SIGNED IN AS <b id="signedInName">YOU</b></span><button id="logoutButton" class="logout-button" type="button">LOCK BOOK <span>↗</span></button></div>
+      </header>
+
+      <div class="journal-layout">
+        <aside class="side-panel">
+          <div class="side-heading"><span>THE CHAPTERS</span><span>30</span></div>
+          <p class="side-caption">Choose a page to revisit your day.</p>
+          <div id="pageGrid" class="page-grid" aria-label="Journal pages"></div>
+          <div class="progress-card">
+            <div class="progress-copy"><span>YOUR STORY</span><b id="progressText">0 / 30</b></div>
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+            <p>Every page is a little piece of you.</p>
+          </div>
+          <div class="side-quote">“The story is still being written.”</div>
+        </aside>
+
+        <section class="book-area">
+          <div class="book-meta"><span class="meta-left"><i>✦</i> THE PERSONAL EDITION</span><span id="pageDate" class="meta-date">YOUR DAY, YOUR WORDS</span><span class="meta-right">VOL. I · 30 PAGES</span></div>
+          <article id="pageSheet" class="page-sheet">
+            <div class="paper-edge"></div>
+            <div class="page-content">
+              <div class="page-header">
+                <div class="page-number-wrap"><span class="page-number-label">CHAPTER</span><span id="pageNumber" class="page-number">01</span></div>
+                <div class="mascot-wrap" aria-label="A friendly cartoon says hi">
+                  <div class="mascot-speech">HI, YOU!</div>
+                  <div id="mascot" class="mascot" aria-hidden="true">🐻</div>
+                  <span class="mascot-sparkle sparkle-a">✦</span><span class="mascot-sparkle sparkle-b">✧</span>
+                </div>
+                <div class="chapter-label"><span>ONE DAY</span><span>ONE PAGE</span></div>
+              </div>
+
+              <div class="page-title-area">
+                <p id="dayKicker" class="day-kicker">A NEW LITTLE BEGINNING</p>
+                <h2 id="dayTitle">Dear, me.</h2>
+                <p class="page-prompt">Take a breath. This page is yours.</p>
+              </div>
+
+              <div class="writing-area">
+                <textarea id="noteInput" maxlength="20000" spellcheck="true" placeholder="Dear me,\n\nWhat happened today? What made you smile? What do you want to remember?\n\nStart anywhere…"></textarea>
+              </div>
+
+              <div class="page-footer">
+                <span id="wordCount">0 WORDS</span>
+                <span class="footer-flourish">— ✧ —</span>
+                <span id="saveStatus" class="save-status"><i></i> READY TO WRITE</span>
+              </div>
+            </div>
+            <div class="page-curl"></div>
+          </article>
+
+          <nav class="page-navigation" aria-label="Page navigation">
+            <button id="previousPage" class="nav-button" type="button"><span>←</span> PREVIOUS</button>
+            <div class="page-position"><span id="currentPageText">01</span><span class="position-divider">/</span><span>30</span></div>
+            <button id="nextPage" class="nav-button nav-next" type="button">NEXT <span>→</span></button>
+          </nav>
+          <p class="privacy-line"><span>♜</span> YOUR WORDS ARE SAVED TO YOUR PRIVATE ACCOUNT <span>♜</span></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
